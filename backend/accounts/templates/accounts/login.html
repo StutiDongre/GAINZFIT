@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Gainz Fit | Member Login</title>
+    {% load static %}
+<link rel="stylesheet" href="{% static 'Style.css' %}">
+</head>
+<body>
+<div class="auth-container">
+<div class="auth-box">
+<h1 class="auth-logo">
+                GAINZ<span>FIT</span>
+            </h1>
+ <h2>Welcome Back!</h2>
+<p class="auth-subtitle">
+                Login to continue your fitness journey.
+            </p>
+<form  id="authForm" method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+{% if messages %}
+                    {% for message in messages %}
+                        <p class="auth-message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+                <input
+                    type="email"
+                    name="email"
+                    id="authEmail"
+                    placeholder="Email Address"
+                    required
+                ><input
+                    type="password"
+                    name="password"
+                    id="authPassword"
+                    placeholder="Password"
+                    required
+                >
+ <button type="submit" class="auth-btn">
+                    Login
+                </button>
+</form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{% url 'register' %}">Sign Up</a>
+            </p>
+
+            <a href="/" class="back-home">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

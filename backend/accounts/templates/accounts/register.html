@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Gainz Fit</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #101418, #263c54);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 450px;
+            padding: 35px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid #65758a;
+            border-radius: 18px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #b7f34a;
+        }
+
+        p {
+            text-align: center;
+            color: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #777;
+            background: #151c26;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #b7f34a;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #a2dc35;
+        }
+
+        a {
+            color: #b7f34a;
+            text-decoration: none;
+        }
+
+        .message {
+            color: #b7f34a;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-box">
+    <h1>GAINZFIT</h1>
+    <h2>Create Account</h2>
+    <p>Start your fitness journey today!</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="username"
+               placeholder="Username" required>
+
+        <input type="email" name="email"
+               placeholder="Email Address" required>
+
+        <input type="password" name="password"
+               placeholder="Create Password" required>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p>Already have an account?
+        <a href="/login/">Login</a>
+    </p>
+
+    <p><a href="/">Back to Home</a></p>
+</div>
+
+</body>
+</html>
