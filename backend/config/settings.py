@@ -38,6 +38,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'accounts',
+        'core',
+    'members',
+    'trainers',
+    'programs',
+    'enquiries',
+    'tours',
+    'personal_training',
 ]
 
 MIDDLEWARE = [
@@ -120,16 +127,21 @@ STATIC_URL = 'static/'
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# Custom User Model
 AUTH_USER_MODEL = 'accounts.User'
+
+# Static files configuration
 STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [
-    BASE_DIR.parent / "CSS",
-    BASE_DIR.parent / "js",
+    BASE_DIR / 'static',
+    BASE_DIR.parent / 'CSS',
+    BASE_DIR.parent / 'js',
 ]
+
+# Media files configuration
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+# Email configuration
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

@@ -63,7 +63,7 @@ def dashboard_view(request):
 
     return render(request, "accounts/dashboard.html")
 def home_view(request):
-    return render(request , "index.html")
+    return render(request , "accounts/index.html")
 
 def logout_view(request):
     logout(request)
