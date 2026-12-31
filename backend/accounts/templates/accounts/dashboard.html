@@ -1,215 +1,216 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GainzFit | Dashboard</title>
+{% extends 'base.html' %}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
+{% block title %}GainzFit | Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f4f8ff;
+        color: #172b4d;
+    }
+
+    .dashboard-navbar {
+        background: #ffffff;
+        padding: 22px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #dce7f5;
+    }
+
+    .dashboard-logo {
+        font-size: 27px;
+        font-weight: bold;
+        color: #1769aa;
+    }
+
+    .dashboard-navbar a {
+        color: #1769aa;
+        text-decoration: none;
+        font-weight: bold;
+        margin-left: 20px;
+    }
+
+    .dashboard-container {
+        padding: 40px 7%;
+    }
+
+    .welcome {
+        margin-bottom: 35px;
+    }
+
+    .welcome h1 {
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    .welcome span {
+        color: #1769aa;
+    }
+
+    .welcome p {
+        color: #64748b;
+        margin-top: 10px;
+    }
+
+    .section-title {
+        margin: 30px 0 20px;
+        font-size: 23px;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 12px;
+        border: 1px solid #dce7f5;
+        box-shadow: 0 5px 15px rgba(25, 75, 130, 0.07);
+    }
+
+    .card h3 {
+        color: #1769aa;
+        margin-bottom: 15px;
+    }
+
+    .card p {
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .card h2 {
+        font-size: 28px;
+        margin: 10px 0;
+    }
+
+    .workout {
+        margin-top: 35px;
+        background: #eaf3ff;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #dce7f5;
+    }
+
+    .workout h2 {
+        color: #1769aa;
+        margin-bottom: 15px;
+    }
+
+    .workout p {
+        color: #475569;
+        line-height: 2;
+    }
+
+    .dashboard-footer {
+        text-align: center;
+        padding: 25px;
+        color: #64748b;
+        margin-top: 40px;
+        border-top: 1px solid #dce7f5;
+    }
+
+    @media(max-width: 600px) {
+        .dashboard-navbar {
+            padding: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        body {
-            background: #111418;
-            color: white;
+        .dashboard-navbar a {
+            margin-left: 0;
+            margin-right: 12px;
         }
 
-        .navbar {
-            background: #20262d;
-            padding: 22px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #353d45;
-        }
-
-        .logo {
-            font-size: 27px;
-            font-weight: bold;
-            color: white;
-        }
-
-        .logo span {
-            color: #b7f34a;
-        }
-
-        .navbar a {
-            color: #b7f34a;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .container {
-            padding: 40px 7%;
-        }
-
-        .welcome {
-            margin-bottom: 35px;
+        .dashboard-container {
+            padding: 25px 18px;
         }
 
         .welcome h1 {
-            font-size: 32px;
-            margin-bottom: 12px;
+            font-size: 25px;
         }
+    }
+</style>
 
-        .welcome span {
-            color: #b7f34a;
-        }
+<nav class="dashboard-navbar">
+    <div class="dashboard-logo">GAINZFIT</div>
 
-        .welcome p {
-            color: #aaa;
-            margin-top: 10px;
-        }
+    <div>
+        <a href="{% url 'home' %}">Back to Home</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</nav>
 
-        .section-title {
-            margin: 30px 0 20px;
-            font-size: 23px;
-        }
+<div class="dashboard-container">
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
+    <div class="welcome">
+        <h1>Welcome to <span>GainzFit!</span></h1>
 
-        .card {
-            background: #20262d;
-            padding: 28px;
-            border-radius: 12px;
-            border: 1px solid #353d45;
-        }
+        <h2>Hello, {{ request.user.username }} 👋</h2>
 
-        .card h3 {
-            color: #b7f34a;
-            margin-bottom: 15px;
-        }
+        <p>
+            You have successfully logged in.
+            Let's achieve your fitness goals!
+        </p>
+    </div>
 
-        .card p {
-            color: #ccc;
-            line-height: 1.7;
-        }
+    <h2 class="section-title">Your Fitness Overview</h2>
 
-        .card h2 {
-            font-size: 28px;
-            margin: 10px 0;
-        }
+    <div class="cards">
 
-        .workout {
-            margin-top: 35px;
-            background: #20262d;
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid #353d45;
-        }
-
-        .workout h2 {
-            color: #b7f34a;
-            margin-bottom: 15px;
-        }
-
-        .workout p {
-            color: #ccc;
-            line-height: 2;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 25px;
-            color: #888;
-            margin-top: 40px;
-            border-top: 1px solid #353d45;
-        }
-
-        @media(max-width: 600px) {
-            .navbar {
-                padding: 18px;
-            }
-
-            .container {
-                padding: 25px 18px;
-            }
-
-            .welcome h1 {
-                font-size: 25px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <nav class="navbar">
-        <div class="logo">GAINZ<span>FIT</span></div>
-        <a href="{% url 'home' %}" class ="back-home">
-            Back to Home
-            </a>
-            <a href ="{% url 'logout' %}" class ="back-home">
-                Logout
-            </a>
-    </nav>
-
-    <div class="container">
-
-        <div class="welcome">
-            <h1>Welcome to <span>GainzFit!</span></h1>
-
-            <h2>Hello, {{ request.user.username }} 👋</h2>
-
-            <p>You have successfully logged in.
-               Let's achieve your fitness goals!</p>
+        <div class="card">
+            <h3>Membership</h3>
+            <h2>Active</h2>
+            <p>Welcome to GainzFit Gym!</p>
         </div>
 
-        <h2 class="section-title">Your Fitness Overview</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>Membership</h3>
-                <h2>Active</h2>
-                <p>Welcome to GainzFit Gym!</p>
-            </div>
-
-            <div class="card">
-                <h3>Workout Plans</h3>
-                <h2>Fitness</h2>
-                <p>Stay consistent with your workouts.</p>
-            </div>
-
-            <div class="card">
-                <h3>Attendance</h3>
-                <h2>Welcome</h2>
-                <p>Keep showing up for your goals.</p>
-            </div>
-
-            <div class="card">
-                <h3>My Profile</h3>
-                <h2>{{ request.user.username }}</h2>
-                <p>{{ request.user.email }}</p>
-            </div>
-
+        <div class="card">
+            <h3>Workout Plans</h3>
+            <h2>Fitness</h2>
+            <p>Stay consistent with your workouts.</p>
         </div>
 
-        <div class="workout">
-            <h2>Start Your Fitness Journey 💪</h2>
+        <div class="card">
+            <h3>Attendance</h3>
+            <h2>Welcome</h2>
+            <p>Keep showing up for your goals.</p>
+        </div>
 
-            <p>
-                • Set your fitness goals.<br>
-                • Follow a consistent workout routine.<br>
-                • Maintain a healthy lifestyle.<br>
-                • Track your fitness progress.
-            </p>
+        <div class="card">
+            <h3>My Profile</h3>
+            <h2>{{ request.user.username }}</h2>
+            <p>{{ request.user.email }}</p>
         </div>
 
     </div>
 
-    <div class="footer">
-        © 2026 GainzFit. All Rights Reserved.
+    <div class="workout">
+        <h2>Start Your Fitness Journey 💪</h2>
+
+        <p>
+            • Set your fitness goals.<br>
+            • Follow a consistent workout routine.<br>
+            • Maintain a healthy lifestyle.<br>
+            • Track your fitness progress.
+        </p>
     </div>
 
-</body>
-</html>
+</div>
+
+<div class="dashboard-footer">
+    © 2026 GainzFit. All Rights Reserved.
+</div>
+
+{% endblock %}

@@ -3,3 +3,5 @@ backend/venv/
 *.pyc
 *.sqlite3
 .env
+*.log
+.DS_Store

@@ -1,106 +1,93 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Join Gainz Fit</title>
+{% extends 'base.html' %}
+{% load static %}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+{% block title %}Join Gainz Fit{% endblock %}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #eaf3ff, #ffffff);
-            color: #172b4d;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 25px;
-        }
+{% block content %}
 
-        .register-box {
-            width: 100%;
-            max-width: 450px;
-            padding: 35px;
-            background: white;
-            border: 1px solid #dce7f5;
-            border-radius: 18px;
-            box-shadow: 0 10px 35px rgba(25, 75, 130, 0.12);
-        }
+<style>
+    .register-box {
+        width: 90%;
+        max-width: 450px;
+        margin: 60px auto;
+        padding: 35px;
+        background: white;
+        border: 1px solid #dce7f5;
+        border-radius: 18px;
+        box-shadow: 0 10px 35px rgba(25, 75, 130, 0.12);
+        color: #172b4d;
+    }
 
-        h1 {
-            text-align: center;
-            color: #1769aa;
-            margin-bottom: 10px;
-        }
+    .register-box h1,
+    .register-box h2,
+    .register-box p {
+        text-align: center;
+    }
 
-        h2 {
-            text-align: center;
-            color: #172b4d;
-        }
+    .register-box h1 {
+        color: #1769aa;
+        margin-bottom: 10px;
+    }
 
-        p {
-            text-align: center;
-            color: #64748b;
-        }
+    .register-box h2 {
+        color: #172b4d;
+    }
 
-        input {
-            width: 100%;
-            padding: 14px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            color: #172b4d;
-        }
+    .register-box p {
+        color: #64748b;
+    }
 
-        input:focus {
-            outline: none;
-            border-color: #1769aa;
-            box-shadow: 0 0 5px rgba(23, 105, 170, 0.2);
-        }
+    .register-box input {
+        width: 100%;
+        padding: 14px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #172b4d;
+    }
 
-        button {
-            width: 100%;
-            padding: 14px;
-            margin-top: 15px;
-            background: #1769aa;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+    .register-box input:focus {
+        outline: none;
+        border-color: #1769aa;
+        box-shadow: 0 0 5px rgba(23, 105, 170, 0.2);
+    }
 
-        button:hover {
-            background: #0d4f85;
-        }
+    .register-box button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 15px;
+        background: #1769aa;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+    }
 
-        a {
-            color: #1769aa;
-            text-decoration: none;
-            font-weight: bold;
-        }
+    .register-box button:hover {
+        background: #0d4f85;
+    }
 
-        a:hover {
-            text-decoration: underline;
-        }
+    .register-box a {
+        color: #1769aa;
+        text-decoration: none;
+        font-weight: bold;
+    }
 
-        .message {
-            color: #1769aa;
-            text-align: center;
-        }
-    </style>
-</head>
+    .register-box a:hover {
+        text-decoration: underline;
+    }
 
-<body>
+    .register-box .message {
+        color: #1769aa;
+        text-align: center;
+    }
+</style>
 
 <div class="register-box">
+
     <h1>GAINZFIT</h1>
     <h2>Create Account</h2>
     <p>Start your fitness journey today!</p>
@@ -111,7 +98,7 @@
         {% endfor %}
     {% endif %}
 
-    <form method="POST">
+    <form method="POST" action="{% url 'register' %}">
         {% csrf_token %}
 
         <input type="text" name="username"
@@ -126,12 +113,13 @@
         <button type="submit">Create Account</button>
     </form>
 
-    <p>Already have an account?
-        <a href="/login/">Login</a>
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Login</a>
     </p>
 
     <p><a href="/">Back to Home</a></p>
+
 </div>
 
-</body>
-</html>
+{% endblock %}
