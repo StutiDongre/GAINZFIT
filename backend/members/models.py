@@ -16,3 +16,13 @@ class Member(models.Model):
 
     def __str__(self):
         return self.user.username
+class MembershipEnquiry(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.CharField(max_length=15)
+    membership_type = models.CharField(max_length=100)
+    message = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name

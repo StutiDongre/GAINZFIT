@@ -1,17 +1,60 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}GainzFit{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'Style.css' %}">
 </head>
 <body>
 
-    {% block content %}
-    {% endblock %}
+    <!-- Header and Navigation -->
+    <header class="gf-header">
+        <nav class="gf-navbar">
+            <a href="/" class="gf-logo">GAINZFIT</a>
+
+            <ul class="gf-nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/facilities/">Facilities</a></li>
+                <li><a href="/programs/">Fitness Programs</a></li>
+                <li><a href="/coaching/">Coaching</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+
+            <div class="gf-nav-buttons">
+                <a href="/tours/" class="gf-tour-btn">Book a Tour</a>
+                <a href="/register/" class="gf-join-btn">Join Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="gf-footer">
+        <h2>GAINZFIT</h2>
+        <p>Build Strength. Build Confidence. Build Yourself.</p>
+
+        <div class="gf-footer-links">
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/programs/">Programs</a>
+            <a href="/contact/">Contact</a>
+        </div>
+
+        <p class="gf-copyright">
+            &copy; 2026 GainzFit. All Rights Reserved.
+        </p>
+    </footer>
 
 </body>
 </html>

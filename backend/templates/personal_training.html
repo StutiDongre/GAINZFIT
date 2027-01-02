@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Personal Training | GainzFit{% endblock %}
+
+{% block content %}
+<section class="page-section tour-page">
+
+    <h1>Personal Training Enquiry</h1>
+    <p>Get expert guidance to achieve your fitness goals.</p>
+
+    <div class="contact-container">
+        <h2>Request Personal Training</h2>
+
+        <form method="POST" class="tour-form">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+            <label>Message</label>
+            <textarea name="message" rows="5" placeholder="Tell us about your fitness goals" required></textarea>
+
+            <button type="submit">Submit Enquiry</button>
+        </form>
+    </div>
+
+</section>
+{% endblock %}

@@ -1,3 +1,3 @@
 from django.shortcuts import render
-
-# Create your views here.
+def book_tour(request):
+    return render(request, 'tour.html')

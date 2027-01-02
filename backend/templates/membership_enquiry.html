@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Membership Enquiry | GainzFit{% endblock %}
+
+{% block content %}
+<section class="page-section tour-page">
+
+    <h1>Membership Enquiry</h1>
+    <p>Choose the right membership plan for your fitness journey.</p>
+
+    <div class="contact-container">
+        <h2>Request Membership Information</h2>
+
+        <form method="POST" class="tour-form">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+            <label>Membership Type</label>
+            <select name="membership_type" required>
+                <option value="">Select Membership</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Yearly">Yearly</option>
+            </select>
+
+            <label>Message</label>
+            <textarea name="message" rows="5" placeholder="Any questions?" ></textarea>
+
+            <button type="submit">Submit Enquiry</button>
+        </form>
+    </div>
+
+</section>
+{% endblock %}

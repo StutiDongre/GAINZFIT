@@ -1,259 +1,180 @@
 
-<!DOCTYPE html>
+{% extends 'base.html' %}
 {% load static %}
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gainz Fit | Fitness Club</title>
-    <link rel="stylesheet" href="{% static 'Style.css' %}">
-</head>
 
-<body>
+{% block title %}GainzFit | Fitness Club{% endblock %}
 
-    <!-- Navbar -->
-    <header>
-        <nav class="navbar">
-            <h2 class="logo">GAINZ<span>FIT</span></h2>
+{% block content %}
 
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#programs">Programs</a></li>
-                <li><a href="#membership">Membership</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#trainers">Trainers</a></li>
-                <li><a href="#ready-to-join">Ready to join</a></li>
-            </ul>
-<a href="{% url 'register' %}" class="join-btn">Join Now</a>
-<a href="{% url 'login' %}" class="join-btn">Member Login</a>
-            
-        </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>BUILD YOUR<br><span>STRONGER</span> SELF</h1>
-
-            <p>
-                Push Your Limits. Transform Your Life.
-                Start Your Fitness Journey With Gainz Fit.
-            </p>
-
-            <a href="#programs" class="main-btn">Explore Programs</a>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <h2>ABOUT GAINZ FIT</h2>
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>BUILD YOUR<br><span>STRONGER</span> SELF</h1>
         <p>
-            Welcome to Gainz Fit, where fitness meets dedication.
-            Train harder, become stronger and achieve your fitness goals.
+            Push Your Limits. Transform Your Life.
+            Start Your Fitness Journey With Gainz Fit.
         </p>
-    </section>
+        <a href="#programs" class="main-btn">Explore Programs</a>
+    </div>
+</section>
 
-    <!-- Programs Section -->
-    <section class="programs" id="programs">
+<!-- About Section -->
+<section class="about" id="about">
+    <h2>ABOUT GAINZ FIT</h2>
+    <p>
+        Welcome to Gainz Fit, where fitness meets dedication.
+        Train harder, become stronger and achieve your fitness goals.
+    </p>
+</section>
 
-        <h2>OUR FITNESS PROGRAMS</h2>
+<!-- Programs Section -->
+<section class="programs" id="programs">
+    <h2>OUR FITNESS PROGRAMS</h2>
+    <p class="program-subtitle">
+        Choose your workout. Build your strength.
+    </p>
 
-        <p class="program-subtitle">
-            Choose your workout. Build your strength.
-        </p>
-
-        <div class="program-container">
-
-            <div class="program-card">
-                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600"
-                     alt="Strength Training">
-                <h3>Strength Training</h3>
-                <p>Build muscles and improve your strength.</p>
-            </div>
-
-            <div class="program-card">
-                <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600"
-                     alt="Cardio Training">
-                <h3>Cardio Training</h3>
-                <p>Improve stamina and cardiovascular fitness.</p>
-            </div>
-
-            <div class="program-card">
-                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600"
-                     alt="Personal Training">
-                <h3>Personal Training</h3>
-                <p>Get personalized guidance from trainers.</p>
-            </div>
-
+    <div class="program-container">
+        <div class="program-card">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600" alt="Strength Training">
+            <h3>Strength Training</h3>
+            <p>Build muscles and improve your strength.</p>
         </div>
-    </section>
 
-    <!-- Membership Section -->
-    <section class="membership" id="membership">
-
-        <h2>CHOOSE YOUR PLAN</h2>
-
-        <p class="membership-subtitle">
-            Find the perfect membership for your fitness journey.
-        </p>
-
-        <div class="membership-container">
-
-            <!-- Basic Plan -->
-            <div class="membership-card">
-                <h3>BASIC</h3>
-                <h2>₹999<span>/month</span></h2>
-
-                <ul>
-                    <li>Gym Access</li>
-                    <li>Basic Equipment</li>
-                    <li>Locker Facility</li>
-                    <li>Flexible Workout Hours</li>
-                </ul>
-
-                <a href="#contact" class="plan-btn">Choose Plan</a>
-            </div>
-
-            <!-- Premium Plan -->
-            <div class="membership-card popular">
-                <span class="popular-label">MOST POPULAR</span>
-
-                <h3>PREMIUM</h3>
-                <h2>₹1,499<span>/month</span></h2>
-
-                <ul>
-                    <li>All Basic Features</li>
-                    <li>Personal Guidance</li>
-                    <li>Fitness Assessment</li>
-                    <li>Diet Guidance</li>
-                </ul>
-
-                <a href="#contact" class="plan-btn">Choose Plan</a>
-            </div>
-
-            <!-- Elite Plan -->
-            <div class="membership-card">
-                <h3>ELITE</h3>
-                <h2>₹1,999<span>/month</span></h2>
-
-                <ul>
-                    <li>All Premium Features</li>
-                    <li>Personal Training</li>
-                    <li>Priority Support</li>
-                    <li>Progress Tracking</li>
-                </ul>
-
-                <a href="#contact" class="plan-btn">Choose Plan</a>
-            </div>
-
+        <div class="program-card">
+            <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600" alt="Cardio Training">
+            <h3>Cardio Training</h3>
+            <p>Improve stamina and cardiovascular fitness.</p>
         </div>
-    </section>
 
-    <!-- Trainers Section -->
-    <section class="trainers" id="trainers">
-
-        <h2>MEET OUR TRAINERS</h2>
-
-        <p class="trainer-subtitle">
-            Train with experts. Achieve your fitness goals.
-        </p>
-
-        <div class="trainer-container">
-
-            <div class="trainer-card">
-                <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=600"
-                     alt="Fitness Trainer">
-                <h3>Rahul Sharma</h3>
-                <p>Strength Training Expert</p>
-                <span>5+ Years Experience</span>
-            </div>
-
-            <div class="trainer-card">
-                <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600"
-                     alt="Fitness Trainer">
-                <h3>Priya Verma</h3>
-                <p>Fitness & Cardio Coach</p>
-                <span>4+ Years Experience</span>
-            </div>
-
-            <div class="trainer-card">
-                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600"
-                     alt="Fitness Trainer">
-                <h3>Arjun Patel</h3>
-                <p>Personal Training Expert</p>
-                <span>6+ Years Experience</span>
-            </div>
-
+        <div class="program-card">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="Personal Training">
+            <h3>Personal Training</h3>
+            <p>Get personalized guidance from trainers.</p>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Ready to Join Section -->
-    <section class="about" id="ready-to-join">
-        <h2>READY TO JOIN?</h2>
-        <p>Start your fitness journey with Gainz Fit.</p>
-        <a href="#contact" class="main-btn">Get Started</a>
-    </section>
+<!-- Membership Section -->
+<section class="membership" id="membership">
+    <h2>CHOOSE YOUR PLAN</h2>
+    <p class="membership-subtitle">
+        Find the perfect membership for your fitness journey.
+    </p>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
+    <div class="membership-container">
 
-        <h2>GET IN TOUCH</h2>
-
-        <p class="contact-subtitle">
-            Have questions? Start your fitness journey with us.
-        </p>
-
-        <div class="contact-container">
-
-            <form id="contactForm">
-
-                <input type="text"
-                       id="name"
-                       placeholder="Your Full Name"
-                       required>
-
-                <input type="email"
-                       id="email"
-                       placeholder="Your Email Address"
-                       required>
-
-                <input type="tel"
-                       id="phone"
-                       placeholder="Your Phone Number"
-                       pattern="[0-9]{10}"
-                       maxlength="10"
-                       required>
-
-                <select id="program" required>
-                    <option value="">Select Fitness Program</option>
-                    <option>Strength Training</option>
-                    <option>Cardio Training</option>
-                    <option>Personal Training</option>
-                </select>
-
-                <textarea id="message"
-                          placeholder="Write your message..."
-                          rows="5"
-                          required></textarea>
-
-                <button type="submit" class="contact-btn">
-                    Submit Enquiry
-                </button>
-
-                <p id="formMessage"></p>
-
-            </form>
-
+        <div class="membership-card">
+            <h3>BASIC</h3>
+            <h2>₹999<span>/month</span></h2>
+            <ul>
+                <li>Gym Access</li>
+                <li>Basic Equipment</li>
+                <li>Locker Facility</li>
+                <li>Flexible Workout Hours</li>
+            </ul>
+            <a href="#contact" class="plan-btn">Choose Plan</a>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer id="footer">
-        <p>© 2026 Gainz Fit. All Rights Reserved.</p>
-    </footer>
+        <div class="membership-card popular">
+            <span class="popular-label">MOST POPULAR</span>
+            <h3>PREMIUM</h3>
+            <h2>₹1,499<span>/month</span></h2>
+            <ul>
+                <li>All Basic Features</li>
+                <li>Personal Guidance</li>
+                <li>Fitness Assessment</li>
+                <li>Diet Guidance</li>
+            </ul>
+            <a href="#contact" class="plan-btn">Choose Plan</a>
+        </div>
 
-    <script src="{% static 'script.js' %}"></script>
+        <div class="membership-card">
+            <h3>ELITE</h3>
+            <h2>₹1,999<span>/month</span></h2>
+            <ul>
+                <li>All Premium Features</li>
+                <li>Personal Training</li>
+                <li>Priority Support</li>
+                <li>Progress Tracking</li>
+            </ul>
+            <a href="#contact" class="plan-btn">Choose Plan</a>
+        </div>
 
-</body>
-</html>
+    </div>
+</section>
+
+<!-- Trainers Section -->
+<section class="trainers" id="trainers">
+    <h2>MEET OUR TRAINERS</h2>
+    <p class="trainer-subtitle">
+        Train with experts. Achieve your fitness goals.
+    </p>
+
+    <div class="trainer-container">
+
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=600" alt="Fitness Trainer">
+            <h3>Rahul Sharma</h3>
+            <p>Strength Training Expert</p>
+            <span>5+ Years Experience</span>
+        </div>
+
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600" alt="Fitness Trainer">
+            <h3>Priya Verma</h3>
+            <p>Fitness & Cardio Coach</p>
+            <span>4+ Years Experience</span>
+        </div>
+
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600" alt="Fitness Trainer">
+            <h3>Arjun Patel</h3>
+            <p>Personal Training Expert</p>
+            <span>6+ Years Experience</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- Ready to Join Section -->
+<section class="about" id="ready-to-join">
+    <h2>READY TO JOIN?</h2>
+    <p>Start your fitness journey with Gainz Fit.</p>
+    <a href="/register/" class="main-btn">Get Started</a>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <h2>GET IN TOUCH</h2>
+    <p class="contact-subtitle">
+        Have questions? Start your fitness journey with us.
+    </p>
+
+    <div class="contact-container">
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Full Name" required>
+            <input type="email" id="email" placeholder="Your Email Address" required>
+            <input type="tel" id="phone" placeholder="Your Phone Number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <select id="program" required>
+                <option value="">Select Fitness Program</option>
+                <option>Strength Training</option>
+                <option>Cardio Training</option>
+                <option>Personal Training</option>
+            </select>
+
+            <textarea id="message" placeholder="Write your message..."
+                      rows="5" required></textarea>
+
+            <button type="submit" class="contact-btn">
+                Submit Enquiry
+            </button>
+
+            <p id="formMessage"></p>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

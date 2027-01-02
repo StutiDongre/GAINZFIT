@@ -744,3 +744,461 @@ footer {
         font-size: 14px;
     }
 }
+
+/* ===== GAINZFIT COMMON HEADER ===== */
+
+.gf-header {
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 100;
+}
+
+.gf-navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.gf-logo {
+    color: #1769aa;
+    font-size: 27px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.gf-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.gf-nav-links a {
+    color: #222222;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.gf-nav-links a:hover {
+    color: #1769aa;
+}
+
+.gf-nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gf-tour-btn,
+.gf-join-btn {
+    display: inline-block;
+    padding: 11px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.gf-tour-btn {
+    color: #1769aa;
+    border: 1px solid #1769aa;
+}
+
+.gf-tour-btn:hover {
+    background: #eaf4fc;
+}
+
+.gf-join-btn {
+    background: #1769aa;
+    color: #ffffff;
+    border: 1px solid #1769aa;
+}
+
+.gf-join-btn:hover {
+    background: #0d4f85;
+}
+
+/* ===== GAINZFIT FOOTER ===== */
+
+.gf-footer {
+    background: #101d2b;
+    color: #ffffff;
+    text-align: center;
+    padding: 40px 20px 20px;
+    margin-top: 50px;
+}
+
+.gf-footer h2 {
+    color: #55aaff;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.gf-footer p {
+    color: #d4dce5;
+    font-size: 14px;
+}
+
+.gf-footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.gf-footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.gf-footer-links a:hover {
+    color: #55aaff;
+}
+
+.gf-copyright {
+    border-top: 1px solid #344454;
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+/* ===== RESPONSIVE NAVIGATION ===== */
+
+@media (max-width: 900px) {
+    .gf-navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .gf-nav-links {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gf-nav-links {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .gf-nav-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .gf-footer-links {
+        gap: 15px;
+    }
+}
+
+/* =================================
+   ABOUT AND FACILITIES PAGE STYLING
+================================= */
+
+.about-page,
+.page-section {
+    width: 100%;
+    padding: 70px 8%;
+    background: #f7f9fc;
+    box-sizing: border-box;
+}
+
+.about-page-content {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-page h1,
+.page-section h1 {
+    color: #174ea6;
+    font-size: 38px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.about-page h2 {
+    color: #174ea6;
+    font-size: 24px;
+    margin: 25px 0 10px;
+}
+
+.about-page p,
+.page-intro {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.page-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.facility-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.facility-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    text-align: center;
+}
+
+.facility-card h2 {
+    color: #174ea6;
+    margin-bottom: 12px;
+}
+
+.facility-card p {
+    color: #555;
+    line-height: 1.7;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .about-page,
+    .page-section {
+        padding: 40px 20px;
+    }
+
+    .about-page h1,
+    .page-section h1 {
+        font-size: 28px;
+    }
+
+    .facility-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CONTACT PAGE */
+
+.page-section {
+    padding: 70px 8%;
+    min-height: 550px;
+    background: #f7f9fc;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-heading h1 {
+    color: #164b9b;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.page-heading p {
+    color: #666;
+    font-size: 16px;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.contact-info,
+.contact-form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.contact-info h2,
+.contact-form h2 {
+    color: #164b9b;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: #555;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-form label {
+    font-weight: 600;
+    color: #333;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    background: #1764bd;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background: #104b91;
+}
+
+@media (max-width: 700px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .page-section {
+        padding: 40px 5%;
+    }
+
+    .page-heading h1 {
+        font-size: 30px;
+    }
+}
+
+/* Book a Gym Tour Form */
+
+.tour-form {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tour-form label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.tour-form input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.tour-form button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    background: #0866d9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.tour-form button:hover {
+    background: #064fa8;
+}
+/* Fix Book a Tour Layout */
+.tour-page .contact-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.tour-page .contact-container h2 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.tour-page .tour-form {
+    width: 100%;
+    max-width: 450px;
+}
+/* Final Book a Tour Alignment Fix */
+.tour-page {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100%;
+}
+
+.tour-page > h1,
+.tour-page > p {
+    width: 100%;
+    text-align: center !important;
+}
+
+.tour-page > p {
+    margin: 0 0 15px;
+}
+
+.tour-page .contact-container {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+}
+/* Membership Enquiry Form Fix */
+.tour-page .tour-form select,
+.tour-page .tour-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.tour-page .tour-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}

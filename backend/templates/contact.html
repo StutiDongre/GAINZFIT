@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | GainzFit{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+    <div class="page-heading">
+        <h1>Contact GainzFit</h1>
+        <p>We are here to help you begin your fitness journey.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p>Have questions about our gym, fitness programs or coaching services? Contact us.</p>
+
+            <p><strong>Gym:</strong> GainzFit Fitness Club</p>
+            <p><strong>Email:</strong> [Your gym email]</p>
+            <p><strong>Phone:</strong> [Your gym phone number]</p>
+            <p><strong>Opening Hours:</strong> [Add approved gym timings]</p>
+        </div>
+
+        <div class="contact-form">
+            <h2>Send Us an Enquiry</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone"
+                       placeholder="Enter your phone number" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message"
+                          rows="5" placeholder="Write your message"
+                          required></textarea>
+
+                <button type="submit">Send Enquiry</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
